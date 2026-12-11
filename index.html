@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>epic3603</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Noto+Serif+KR:wght@400;600&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0f1e3d;
+      --navy-2: #1a2f5a;
+      --blue: #2f5fb3;
+      --sky: #dbe6f7;
+      --ivory: #f8f6f1;
+      --gold: #b8975a;
+      --ink: #1c2333;
+      --muted: #5d6679;
+      --line: #d9d4c7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans KR", sans-serif;
+      color: var(--ink);
+      background: var(--ivory);
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* ---------- 상단 메뉴 ---------- */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(15, 30, 61, 0.96);
+      border-bottom: 1px solid var(--gold);
+    }
+    nav .inner {
+      max-width: 1040px; margin: 0 auto; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    nav .logo {
+      font-family: "Playfair Display", serif; font-size: 20px;
+      color: var(--ivory); letter-spacing: 1px;
+    }
+    nav .logo span { color: var(--gold); }
+    nav ul { list-style: none; display: flex; gap: 22px; flex-wrap: wrap; }
+    nav ul a {
+      color: #c9d3e6; font-size: 14px; letter-spacing: 1px;
+      transition: color .2s;
+    }
+    nav ul a:hover { color: var(--gold); }
+
+    /* ---------- 첫 화면 ---------- */
+    header.hero {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(47,95,179,.35), transparent 55%),
+        linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: var(--ivory);
+      text-align: center;
+      padding: 110px 24px 120px;
+      position: relative;
+    }
+    .monogram {
+      width: 120px; height: 120px; margin: 0 auto 32px;
+      border: 1.5px solid var(--gold); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: "Playfair Display", serif; font-style: italic;
+      font-size: 56px; color: var(--gold);
+      box-shadow: inset 0 0 0 6px var(--navy), inset 0 0 0 7px rgba(184,151,90,.5);
+    }
+    .hero h1 {
+      font-family: "Playfair Display", serif; font-weight: 700;
+      font-size: clamp(40px, 7vw, 68px); letter-spacing: 2px;
+    }
+    .rule {
+      width: 80px; height: 1px; background: var(--gold);
+      margin: 22px auto; position: relative;
+    }
+    .rule::after {
+      content: "◆"; position: absolute; left: 50%; top: 50%;
+      transform: translate(-50%, -52%); font-size: 9px;
+      color: var(--gold); background: inherit; padding: 0 6px;
+    }
+    header.hero .rule::after { background: var(--navy-2); }
+    .hero .tagline {
+      font-family: "Playfair Display", serif; font-style: italic;
+      font-size: 26px; color: #dfe7f5;
+    }
+    .chips { margin-top: 30px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .chip {
+      border: 1px solid rgba(184,151,90,.7); color: var(--ivory);
+      padding: 6px 18px; border-radius: 999px; font-size: 14px; letter-spacing: 1px;
+    }
+
+    /* ---------- 공통 섹션 ---------- */
+    section { padding: 90px 24px; }
+    section:nth-of-type(even) { background: #fff; }
+    .wrap { max-width: 1040px; margin: 0 auto; }
+    .eyebrow {
+      text-align: center; color: var(--gold);
+      font-family: "Playfair Display", serif; font-style: italic;
+      font-size: 17px; letter-spacing: 2px;
+    }
+    h2 {
+      text-align: center; font-family: "Noto Serif KR", serif; font-weight: 600;
+      font-size: 32px; color: var(--navy); margin-top: 6px;
+    }
+    section .rule::after { background: var(--ivory); }
+    section:nth-of-type(even) .rule::after { background: #fff; }
+    .lead { text-align: center; color: var(--muted); max-width: 600px; margin: 0 auto 44px; }
+
+    /* ---------- 카드 ---------- */
+    .grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .card {
+      background: #fff; border: 1px solid var(--line);
+      border-top: 3px solid var(--navy);
+      padding: 30px 26px; transition: transform .25s, box-shadow .25s;
+    }
+    section:nth-of-type(even) .card { background: var(--ivory); }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(15,30,61,.12); }
+    .card .icon { font-size: 30px; margin-bottom: 12px; }
+    .card h3 {
+      font-family: "Noto Serif KR", serif; font-size: 19px;
+      color: var(--navy); margin-bottom: 8px;
+    }
+    .card p { color: var(--muted); font-size: 15px; }
+
+    /* ---------- 사진 ---------- */
+    .gallery { display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 760px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+    .photo {
+      aspect-ratio: 4 / 3; background: var(--sky);
+      border: 1px solid var(--line); outline: 1px solid var(--gold); outline-offset: -10px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: var(--blue); font-size: 14px; gap: 6px; overflow: hidden;
+    }
+    .photo .ph { font-size: 32px; }
+    .photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ---------- 하고 싶은 일 ---------- */
+    .wish { max-width: 640px; margin: 0 auto; list-style: none; }
+    .wish li {
+      display: flex; align-items: center; gap: 16px;
+      padding: 18px 6px; border-bottom: 1px solid var(--line); font-size: 17px;
+    }
+    .wish .num {
+      font-family: "Playfair Display", serif; font-style: italic;
+      color: var(--gold); font-size: 22px; width: 34px;
+    }
+    .wish .done { margin-left: auto; color: var(--blue); font-size: 14px; }
+
+    /* ---------- 공부 기록 ---------- */
+    .timeline { max-width: 680px; margin: 0 auto; border-left: 2px solid var(--navy); padding-left: 30px; }
+    .entry { position: relative; margin-bottom: 34px; }
+    .entry::before {
+      content: ""; position: absolute; left: -38px; top: 6px;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--ivory); border: 2px solid var(--gold);
+    }
+    .entry .date { color: var(--gold); font-size: 13px; letter-spacing: 1px; }
+    .entry h3 { font-family: "Noto Serif KR", serif; color: var(--navy); font-size: 18px; margin: 2px 0 4px; }
+    .entry p { color: var(--muted); font-size: 15px; }
+
+    /* ---------- 아래쪽 ---------- */
+    footer {
+      background: var(--navy); color: #aab6cc; text-align: center;
+      padding: 50px 24px; font-size: 14px;
+    }
+    footer .logo { font-family: "Playfair Display", serif; font-size: 22px; color: var(--ivory); }
+    footer a { color: var(--gold); }
+
+    @media (max-width: 640px) {
+      nav ul { gap: 14px; }
+      nav .inner { flex-direction: column; }
+      section { padding: 70px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="inner">
+      <a class="logo" href="#">epic<span>3603</span></a>
+      <ul>
+        <li><a href="#hobby">취미</a></li>
+        <li><a href="#photo">사진</a></li>
+        <li><a href="#wish">하고 싶은 일</a></li>
+        <li><a href="#study">공부</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== 첫 화면 ===== -->
+  <header class="hero">
+    <div class="monogram">E</div>
+    <h1>epic3603</h1>
+    <div class="rule"></div>
+    <p class="tagline">Hello</p>
+    <div class="chips">
+      <span class="chip">👶 Baby</span>
+    </div>
+  </header>
+
+  <!-- ===== 취미 =====
+       ✏️ 제목(h3)과 설명(p)을 내 취미로 바꿔 주세요. 카드를 늘리려면 <div class="card">...</div>를 복사하면 돼요. -->
+  <section id="hobby">
+    <div class="wrap">
+      <p class="eyebrow">Hobbies</p>
+      <h2>취미</h2>
+      <div class="rule"></div>
+      <p class="lead">제가 시간 가는 줄 모르고 즐기는 것들이에요.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="icon">🎧</div>
+          <h3>취미 하나</h3>
+          <p>여기에 첫 번째 취미를 적어 주세요.</p>
+        </div>
+        <div class="card">
+          <div class="icon">📚</div>
+          <h3>취미 둘</h3>
+          <p>여기에 두 번째 취미를 적어 주세요.</p>
+        </div>
+        <div class="card">
+          <div class="icon">☕</div>
+          <h3>취미 셋</h3>
+          <p>여기에 세 번째 취미를 적어 주세요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 사진 =====
+       ✏️ 사진 넣는 법: 사진 파일(예: photo1.jpg)을 이 파일과 같은 곳에 올린 다음,
+          <div class="photo"> 안의 내용을 <img src="photo1.jpg" alt="사진 설명"> 으로 바꿔 주세요. -->
+  <section id="photo">
+    <div class="wrap">
+      <p class="eyebrow">Gallery</p>
+      <h2>사진</h2>
+      <div class="rule"></div>
+      <p class="lead">기억하고 싶은 순간들을 모아 두는 곳이에요.</p>
+      <div class="gallery">
+        <div class="photo"><span class="ph">📷</span>사진 1</div>
+        <div class="photo"><span class="ph">📷</span>사진 2</div>
+        <div class="photo"><span class="ph">📷</span>사진 3</div>
+        <div class="photo"><span class="ph">📷</span>사진 4</div>
+        <div class="photo"><span class="ph">📷</span>사진 5</div>
+        <div class="photo"><span class="ph">📷</span>사진 6</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 하고 싶은 일 =====
+       ✏️ 내용을 바꿔 주세요. 이룬 일은 <span class="done">진행 중</span> 을 <span class="done">✔ 완료</span> 로 바꾸면 돼요. -->
+  <section id="wish">
+    <div class="wrap">
+      <p class="eyebrow">Wish List</p>
+      <h2>하고 싶은 일</h2>
+      <div class="rule"></div>
+      <p class="lead">언젠가 꼭 해 보고 싶은 것들의 목록이에요.</p>
+      <ul class="wish">
+        <li><span class="num">01</span>나만의 홈페이지 만들기<span class="done">✔ 완료</span></li>
+        <li><span class="num">02</span>여기에 하고 싶은 일을 적어 주세요<span class="done">진행 중</span></li>
+        <li><span class="num">03</span>여기에 하고 싶은 일을 적어 주세요<span class="done">진행 중</span></li>
+        <li><span class="num">04</span>여기에 하고 싶은 일을 적어 주세요<span class="done">진행 중</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 공부 기록 =====
+       ✏️ 새로 공부한 내용은 <div class="entry">...</div> 를 복사해서 맨 위에 추가해 주세요. -->
+  <section id="study">
+    <div class="wrap">
+      <p class="eyebrow">Study Log</p>
+      <h2>공부</h2>
+      <div class="rule"></div>
+      <p class="lead">조금씩 배우고 성장한 기록이에요.</p>
+      <div class="timeline">
+        <div class="entry">
+          <span class="date">2026. 12. 11</span>
+          <h3>GitHub 시작하기</h3>
+          <p>GitHub에 가입하고, Git을 설치하고, 첫 홈페이지를 만들었어요.</p>
+        </div>
+        <div class="entry">
+          <span class="date">날짜</span>
+          <h3>다음에 공부할 것</h3>
+          <p>여기에 공부한 내용을 적어 주세요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="logo">epic3603</p>
+    <p style="margin-top:10px;"><a href="https://github.com/epic3603">github.com/epic3603</a></p>
+    <p style="margin-top:14px;">© 2026 epic3603</p>
+  </footer>
+
+</body>
+</html>
